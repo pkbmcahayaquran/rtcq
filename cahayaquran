@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rumah Tahfizh Cahaya Quran</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1f2937;
+      background-color: #f9fafb;
+      line-height: 1.6;
+    }
+
+    /* Header & Navigasi */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #111827;
+    }
+
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    .brand-tagline {
+      font-size: 0.78rem;
+      color: #4b5563;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #374151;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .nav-menu a:hover {
+      color: #059669;
+    }
+
+    /* Layout Utama */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+      color: #ffffff;
+      padding: 52px 0;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: #ecfdf5;
+      margin-bottom: 22px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #ffffff;
+      color: #065f46;
+    }
+
+    .btn-primary:hover {
+      background-color: #ecfdf5;
+    }
+
+    .btn-green {
+      background-color: #059669;
+      color: #ffffff;
+    }
+
+    .btn-green:hover {
+      background-color: #047857;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      color: #374151;
+      border: 1px solid #d1d5db;
+    }
+
+    .btn-outline.active {
+      background-color: #065f46;
+      color: #ffffff;
+      border-color: #065f46;
+    }
+
+    section.bagian {
+      padding: 52px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .judul-bagian {
+      font-size: 1.5rem;
+      color: #065f46;
+      margin-bottom: 8px;
+    }
+
+    .subjudul-bagian {
+      color: #4b5563;
+      margin-bottom: 24px;
+    }
+
+    /* Profil */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .kartu {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .kartu h3 {
+      color: #111827;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .kartu ul {
+      padding-left: 18px;
+      color: #374151;
+    }
+
+    /* Kegiatan */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: #d1fae5;
+      color: #065f46;
+      margin-bottom: 10px;
+    }
+
+    .jadwal-kegiatan {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #047857;
+      font-weight: 600;
+    }
+
+    /* PPDB */
+    .ppdb-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .aksi-ppdb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .ringkasan-box {
+      background-color: #f3f4f6;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 14px;
+      white-space: pre-line;
+      font-size: 0.9rem;
+      color: #111827;
+      min-height: 150px;
+    }
+
+    .pesan-status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: #065f46;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    footer {
+      background-color: #ffffff;
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #4b5563;
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        padding: 10px 16px;
+        gap: 10px;
+      }
+
+      .brand-logo {
+        height: 38px;
+        max-width: 110px;
+      }
+
+      .brand-name {
+        font-size: 0.92rem;
+      }
+
+      .brand-tagline {
+        display: none;
+      }
+
+      .nav-menu {
+        gap: 12px;
+      }
+
+      .nav-menu a {
+        font-size: 0.85rem;
+      }
+
+      .hero h1 {
+        font-size: 1.55rem;
+      }
+    }
+
+    @media print {
+      .site-header,
+      .hero,
+      .filter-bar,
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background-color: #ffffff;
+      }
+
+      section.bagian {
+        border: none;
+        padding: 16px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Navigasi Utama">
+      <a href="#beranda" class="brand-link">
+        <img
+          src="logo.png"
+          alt="Logo Rumah Tahfizh Cahaya Quran"
+          class="brand-logo"
+        />
+        <span class="brand-text">
+          <span class="brand-name">Rumah Tahfizh Cahaya Quran</span>
+          <span class="brand-tagline">Hafal, Faham, Amalkan</span>
+        </span>
+      </a>
+
+      <ul class="nav-menu">
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#kegiatan">Kegiatan</a></li>
+        <li><a href="#ppdb">PPDB</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="beranda" class="hero">
+    <div class="container">
+      <h1>Rumah Tahfizh Cahaya Quran</h1>
+      <p>
+        Tempat bertumbuh generasi Qurani yang mencintai Al-Quran, membiasakan adab islami,
+        serta rutin menjaga hafalan dan pemahaman sehari-hari.
+      </p>
+      <a href="#ppdb" class="btn btn-primary">Daftar PPDB Sekarang</a>
+    </div>
+  </section>
+
+  <section id="profil" class="bagian">
+    <div class="container">
+      <h2 class="judul-bagian">Profil Lembaga</h2>
+      <p class="subjudul-bagian">
+        Lembaga pembinaan tahfizh Al-Quran untuk anak, remaja, dan masyarakat umum.
+      </p>
+
+      <div class="grid-2">
+        <div class="kartu">
+          <h3>Visi</h3>
+          <p>
+            Mewujudkan generasi Qurani yang berakhlak mulia, kuat hafalannya, dan mengamalkan nilai Al-Quran dalam kehidupan sehari-hari.
+          </p>
+        </div>
+
+        <div class="kartu">
+          <h3>Misi &amp; Program Utama</h3>
+          <ul>
+            <li>Menanamkan kecintaan kepada Al-Quran sejak dini dengan pendekatan yang ramah.</li>
+            <li>Membina bacaan sesuai kaidah tajwid dan murajaah hafalan secara konsisten.</li>
+            <li>Membiasakan adab, doa harian, dan akhlak terpuji di lingkungan belajar.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kegiatan" class="bagian">
+    <div class="container">
+      <h2 class="judul-bagian">Kegiatan Rutin &amp; Program</h2>
+      <p class="subjudul-bagian">
+        Pilih kategori untuk menyaring jadwal dan jenis kegiatan di Rumah Tahfizh Cahaya Quran.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter Kegiatan">
+        <button type="button" class="btn btn-outline active" data-filter="semua">Semua</button>
+        <button type="button" class="btn btn-outline" data-filter="tahfizh">Tahfizh</button>
+        <button type="button" class="btn btn-outline" data-filter="kajian">Kajian &amp; Adab</button>
+        <button type="button" class="btn btn-outline" data-filter="khusus">Kegiatan Khusus</button>
+      </div>
+
+      <div class="grid-3" id="daftarKegiatan">
+        <article class="kartu item-kegiatan" data-kategori="tahfizh">
+          <span class="badge">Tahfizh</span>
+          <h3>Halaqah Setoran &amp; Murajaah</h3>
+          <p>Pendampingan setoran hafalan baru serta pengulangan hafalan lama bersama pembimbing.</p>
+          <div class="jadwal-kegiatan">Senin – Jumat • 07.30 &amp; 15.30 WIB</div>
+        </article>
+
+        <article class="kartu item-kegiatan" data-kategori="kajian">
+          <span class="badge">Kajian &amp; Adab</span>
+          <h3>Pembinaan Adab &amp; Tahsin</h3>
+          <p>Latihan makhraj, hukum tajwid, serta pembiasaan adab harian santri.</p>
+          <div class="jadwal-kegiatan">Rabu &amp; Sabtu • 08.00 WIB</div>
+        </article>
+
+        <article class="kartu item-kegiatan" data-kategori="khusus">
+          <span class="badge">Kegiatan Khusus</span>
+          <h3>Simaan &amp; Mabit Pekanan</h3>
+          <p>Simaan hafalan bersama dan kegiatan pembinaan karakter serta kebersamaan.</p>
+          <div class="jadwal-kegiatan">Sabtu Sore – Ahad Pagi</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ppdb" class="bagian">
+    <div class="container">
+      <h2 class="judul-bagian">Penerimaan Peserta Didik Baru (PPDB)</h2>
+      <p class="subjudul-bagian">
+        Isi data calon santri di bawah ini untuk membuat ringkasan pendaftaran yang mudah disalin ke WhatsApp atau dicetak.
+      </p>
+
+      <div class="ppdb-grid">
+        <form id="formPpdb" class="kartu">
+          <div class="form-group">
+            <label for="namaSantri">Nama Lengkap Calon Santri</label>
+            <input type="text" id="namaSantri" placeholder="Contoh: Ahmad Fauzan" required />
+          </div>
+
+          <div class="form-group">
+            <label for="jenjangProgram">Pilihan Kelas / Program</label>
+            <select id="jenjangProgram">
+              <option value="Tahfizh Anak (SD/MI)">Tahfizh Anak (SD/MI)</option>
+              <option value="Tahfizh Remaja (SMP/SMA)">Tahfizh Remaja (SMP/SMA)</option>
+              <option value="Tahsin &amp; Hafalan Dewasa">Tahsin &amp; Hafalan Dewasa</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="namaWali">Nama Orang Tua / Wali</label>
+            <input type="text" id="namaWali" placeholder="Contoh: Bapak Hendra" required />
+          </div>
+
+          <div class="form-group">
+            <label for="noWa">Nomor WhatsApp Wali</label>
+            <input type="tel" id="noWa" placeholder="Contoh: 081234567890" required />
+          </div>
+
+          <div class="form-group">
+            <label for="catatanSantri">Catatan / Hafalan Saat Ini (Opsional)</label>
+            <textarea id="catatanSantri" rows="2" placeholder="Contoh: Sudah hafal Juz 30"></textarea>
+          </div>
+
+          <div class="aksi-ppdb no-print">
+            <button type="submit" class="btn btn-green">Buat Ringkasan</button>
+            <button type="button" id="btnSalin" class="btn btn-outline">Salin Teks WA</button>
+            <button type="button" id="btnCetak" class="btn btn-outline">Cetak Halaman</button>
+          </div>
+          <div id="pesanStatus" class="pesan-status" aria-live="polite"></div>
+        </form>
+
+        <div class="kartu">
+          <h3>Ringkasan Pendaftaran</h3>
+          <div id="ringkasanPpdb" class="ringkasan-box">Belum ada data yang dibuat. Silakan isi formulir di samping lalu klik "Buat Ringkasan".</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      Rumah Tahfizh Cahaya Quran • Diterbitkan melalui GitHub Pages
+    </div>
+  </footer>
+
+  <script>
+    // Filter Kegiatan
+    const tombolFilter = document.querySelectorAll('.filter-bar [data-filter]');
+    const kartuKegiatan = document.querySelectorAll('.item-kegiatan');
+
+    tombolFilter.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tombolFilter.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const kategori = btn.getAttribute('data-filter');
+        kartuKegiatan.forEach((kartu) => {
+          const cocok = kategori === 'semua' || kartu.getAttribute('data-kategori') === kategori;
+          kartu.style.display = cocok ? '' : 'none';
+        });
+      });
+    });
+
+    // Ringkasan PPDB, Salin, dan Cetak
+    const formPpdb = document.getElementById('formPpdb');
+    const ringkasanBox = document.getElementById('ringkasanPpdb');
+    const pesanStatus = document.getElementById('pesanStatus');
+    const btnSalin = document.getElementById('btnSalin');
+    const btnCetak = document.getElementById('btnCetak');
+
+    function susunRingkasan() {
+      const nama = document.getElementById('namaSantri').value.trim() || '-';
+      const program = document.getElementById('jenjangProgram').value;
+      const wali = document.getElementById('namaWali').value.trim() || '-';
+      const wa = document.getElementById('noWa').value.trim() || '-';
+      const catatan = document.getElementById('catatanSantri').value.trim() || '-';
+
+      return [
+        'PENDAFTARAN PPDB - RUMAH TAHFIZH CAHAYA QURAN',
+        'Nama Calon Santri : ' + nama,
+        'Program / Kelas   : ' + program,
+        'Nama Wali         : ' + wali,
+        'No. WhatsApp      : ' + wa,
+        'Catatan / Hafalan : ' + catatan
+      ].join('\n');
+    }
+
+    formPpdb.addEventListener('submit', (e) => {
+      e.preventDefault();
+      ringkasanBox.textContent = susunRingkasan();
+      pesanStatus.textContent = 'Ringkasan pendaftaran siap disalin atau dicetak.';
+    });
+
+    btnSalin.addEventListener('click', async () => {
+      const teks = susunRingkasan();
+      ringkasanBox.textContent = teks;
+      try {
+        await navigator.clipboard.writeText(teks);
+        pesanStatus.textContent = 'Teks ringkasan berhasil disalin ke clipboard.';
+      } catch (err) {
+        pesanStatus.textContent = 'Silakan blok dan salin manual teks di kotak Ringkasan Pendaftaran.';
+      }
+    });
+
+    btnCetak.addEventListener('click', () => {
+      ringkasanBox.textContent = susunRingkasan();
+      window.print();
+    });
+  </script>
+
+</body>
+</html>
